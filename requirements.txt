@@ -9,3 +9,4 @@ scipy
 plotly
 streamlit
 nrclex
+ftfy
