@@ -13,7 +13,8 @@ def main():
     tales=tales[tales["n_words"]>=150]
     tales=dedupe(tales)
     tales=delete_non_stories(tales)
-    tales=tales.drop(columns=["temp","length","notes","source","data_source","date_obtained"])
+    tales=tales.drop(columns=["temp","length","notes","source","data_source","date_obtained","text"])
+    tales=tales.rename(columns={"text_clean":"text"})
     tales.to_parquet("data/processed/tales.parquet", index=False)
 
 def clean(text:str):
