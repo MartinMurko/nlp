@@ -1,0 +1,11 @@
+pandas
+pyarrow
+jupyter
+spacy
+transformers
+torch
+scikit-learn
+scipy
+plotly
+streamlit
+nrclex
