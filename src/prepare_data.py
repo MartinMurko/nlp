@@ -9,12 +9,12 @@ def main():
     tales["tale_id"]=range(len(tales))
     tales=tales.merge(types[["atu_id","chapter","division","tale_name"]],on="atu_id",how="left")
     tales["text_clean"]=tales["text"].apply(clean)
-    tales["n_words"]=tales["text_clean"].str.split().str.len()
-    tales=tales[tales["n_words"]>=150]
+    tales["word_count"]=tales["text_clean"].str.split().str.len()
+    tales=tales[tales["word_count"]>=150]
     tales=dedupe(tales)
     tales=delete_non_stories(tales)
     tales=tales.drop(columns=["temp","length","notes","source","data_source","date_obtained","text"])
-    tales=tales.rename(columns={"text_clean":"text"})
+    tales=tales.rename(columns={"text_clean":"text","tale_name":"tale_type"})
     tales.to_parquet("data/processed/tales.parquet", index=False)
 
 def clean(text:str):

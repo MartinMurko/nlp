@@ -1,5 +1,5 @@
 Development phases:
-1. initilisation and research ✅
+1. initialisation and research ✅
 2. explore test data ✅
 3. clean test data ✅
 4. split data into sentences ❌
