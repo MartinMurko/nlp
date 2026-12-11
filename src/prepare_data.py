@@ -10,7 +10,7 @@ def main():
     tales=tales.merge(types[["atu_id","chapter","division","tale_name"]],on="atu_id",how="left")
     tales["text_clean"]=tales["text"].apply(clean)
     tales["word_count"]=tales["text_clean"].str.split().str.len()
-    //tales=tales[tales["word_count"]>=150]
+    #tales=tales[tales["word_count"]>=150]
     tales=dedupe(tales)
     tales=delete_non_stories(tales)
     tales=tales.drop(columns=["temp","length","notes","source","data_source","date_obtained","text"])
